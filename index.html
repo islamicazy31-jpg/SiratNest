@@ -1,70 +1,24 @@
 <!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0d3b32">
-  <meta name="description" content="SiratNest — Your Complete Islamic Companion. হাদিস, সুন্নাহ, দোয়া ও ইসলামি জ্ঞানের সহজ সংগ্রহ।">
-  <title>SiratNest — Your Islamic Companion</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d4b3b">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>SiratNest — Your Complete Islamic Companion</title>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="SiratNest home">
-      <span class="brand-mark">۞</span>
-      <span><strong>SiratNest</strong><small>Your Complete Islamic Companion</small></span>
-    </a>
-    <button class="lang-btn" id="langBtn" aria-label="Change language">বাংলা / EN</button>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow" data-bn="জ্ঞান • আমল • সুন্নাহ" data-en="KNOWLEDGE • PRACTICE • SUNNAH">জ্ঞান • আমল • সুন্নাহ</span>
-        <h1 data-bn="দ্বীনের পথে, প্রতিদিন" data-en="A little closer to Deen, every day">দ্বীনের পথে, প্রতিদিন</h1>
-        <p data-bn="বিশ্বস্ত ইসলামি জ্ঞান সহজভাবে পড়ুন, শিখুন এবং জীবনে অনুশীলন করুন।" data-en="Explore Islamic knowledge, learn with care, and bring beneficial practices into everyday life.">বিশ্বস্ত ইসলামি জ্ঞান সহজভাবে পড়ুন, শিখুন এবং জীবনে অনুশীলন করুন।</p>
-        <a class="hero-cta" href="#library" data-bn="শুরু করুন" data-en="Explore library">শুরু করুন <span>→</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true"><div class="moon"></div><div class="star s1">✦</div><div class="star s2">✧</div><div class="arch"><div class="arch-inner">۞</div></div></div>
-    </section>
-
-    <section class="quick-stats" aria-label="Quick links">
-      <a class="stat" href="#hadith"><span>📖</span><b data-bn="হাদিস" data-en="Hadith">হাদিস</b><small data-bn="জ্ঞান অর্জন" data-en="Learn">জ্ঞান অর্জন</small></a>
-      <a class="stat" href="#sunnah"><span>🌿</span><b data-bn="সুন্নাহ" data-en="Sunnah">সুন্নাহ</b><small data-bn="দৈনন্দিন আমল" data-en="Daily practice">দৈনন্দিন আমল</small></a>
-      <a class="stat" href="#duas"><span>🤲</span><b data-bn="দোয়া" data-en="Duas">দোয়া</b><small data-bn="প্রার্থনা" data-en="Supplications">প্রার্থনা</small></a>
-      <a class="stat" href="#saved"><span>☆</span><b data-bn="সংরক্ষিত" data-en="Saved">সংরক্ষিত</b><small data-bn="আপনার তালিকা" data-en="Your list">আপনার তালিকা</small></a>
-    </section>
-
-    <section class="section" id="library">
-      <div class="section-heading"><div><span class="eyebrow" data-bn="আপনার লাইব্রেরি" data-en="YOUR LIBRARY">আপনার লাইব্রেরি</span><h2 data-bn="ইসলামি জ্ঞানের ভান্ডার" data-en="Explore the library">ইসলামি জ্ঞানের ভান্ডার</h2></div></div>
-      <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="হাদিস, বিষয় বা শব্দ খুঁজুন..." data-placeholder-bn="হাদিস, বিষয় বা শব্দ খুঁজুন..." data-placeholder-en="Search hadith, topics or keywords..."></label>
-      <div class="filter-row" role="tablist" aria-label="Library categories">
-        <button class="filter active" data-filter="all" data-bn="সব" data-en="All">সব</button>
-        <button class="filter" data-filter="hadith" data-bn="হাদিস" data-en="Hadith">হাদিস</button>
-        <button class="filter" data-filter="sunnah" data-bn="সুন্নাহ" data-en="Sunnah">সুন্নাহ</button>
-        <button class="filter" data-filter="dua" data-bn="দোয়া" data-en="Duas">দোয়া</button>
-      </div>
-      <div class="cards" id="contentCards">
-        <article class="content-card" data-category="hadith">
-          <div class="card-icon">📚</div><div class="card-body"><span class="tag">HADITH</span><h3 data-bn="সহিহ হাদিস সংগ্রহ" data-en="Authentic Hadith Collection">সহিহ হাদিস সংগ্রহ</h3><p data-bn="নির্ভরযোগ্য গ্রন্থের সূত্রসহ হাদিস পড়ুন।" data-en="Read hadith with references to trusted collections.">নির্ভরযোগ্য গ্রন্থের সূত্রসহ হাদিস পড়ুন।</p><small data-bn="কনটেন্ট যোগ করা হচ্ছে" data-en="Content setup in progress">কনটেন্ট যোগ করা হচ্ছে</small></div><span class="card-arrow">↗</span>
-        </article>
-        <article class="content-card" data-category="sunnah" id="sunnah">
-          <div class="card-icon">🌿</div><div class="card-body"><span class="tag">SUNNAH</span><h3 data-bn="দৈনন্দিন সুন্নাহ" data-en="Everyday Sunnah">দৈনন্দিন সুন্নাহ</h3><p data-bn="রাসুলুল্লাহ ﷺ-এর আদর্শ জীবন থেকে শেখার বিষয়।" data-en="Learn practical guidance from the Prophet’s example.">রাসুলুল্লাহ ﷺ-এর আদর্শ জীবন থেকে শেখার বিষয়।</p><small data-bn="কনটেন্ট যোগ করা হচ্ছে" data-en="Content setup in progress">কনটেন্ট যোগ করা হচ্ছে</small></div><span class="card-arrow">↗</span>
-        </article>
-        <article class="content-card" data-category="dua" id="duas">
-          <div class="card-icon">🤲</div><div class="card-body"><span class="tag">DUAS</span><h3 data-bn="দোয়া ও যিকির" data-en="Duas & Dhikr">দোয়া ও যিকির</h3><p data-bn="দৈনন্দিন জীবনের দোয়া ও যিকিরের সংগ্রহ।" data-en="A collection of supplications and remembrance.">দৈনন্দিন জীবনের দোয়া ও যিকিরের সংগ্রহ।</p><small data-bn="কনটেন্ট যোগ করা হচ্ছে" data-en="Content setup in progress">কনটেন্ট যোগ করা হচ্ছে</small></div><span class="card-arrow">↗</span>
-        </article>
-      </div>
-      <p class="note" data-bn="নোট: এই প্রাথমিক সংস্করণে নমুনা কাঠামো দেওয়া হয়েছে। যাচাই করা হাদিসের আরবি, অনুবাদ, গ্রন্থ ও হাদিস নম্বর যুক্ত না করা পর্যন্ত কোনো নমুনা লেখাকে হাদিস হিসেবে প্রকাশ করবেন না।" data-en="Note: This starter version contains the app structure only. Do not publish sample text as hadith; add verified Arabic text, translation, collection and hadith number before release.">নোট: এই প্রাথমিক সংস্করণে নমুনা কাঠামো দেওয়া হয়েছে। যাচাই করা হাদিসের আরবি, অনুবাদ, গ্রন্থ ও হাদিস নম্বর যুক্ত না করা পর্যন্ত কোনো নমুনা লেখাকে হাদিস হিসেবে প্রকাশ করবেন না।</p>
-    </section>
-
-    <section class="saved-section" id="saved"><div><span class="eyebrow" data-bn="ব্যক্তিগত সংগ্রহ" data-en="PERSONAL COLLECTION">ব্যক্তিগত সংগ্রহ</span><h2 data-bn="আপনার সংরক্ষিত বিষয়" data-en="Your saved items">আপনার সংরক্ষিত বিষয়</h2><p data-bn="পছন্দের বিষয়গুলো এখানে সংরক্ষণ করার সুবিধা পরবর্তী সংস্করণে যুক্ত হবে।" data-en="Save and revisit your favorite content in a future version.">পছন্দের বিষয়গুলো এখানে সংরক্ষণ করার সুবিধা পরবর্তী সংস্করণে যুক্ত হবে।</p></div><div class="saved-icon">☆</div></section>
-  </main>
-
-  <footer><div class="footer-brand">۞ <strong>SiratNest</strong></div><p data-bn="উপকারী জ্ঞান, সুন্দর আমল।" data-en="Beneficial knowledge. Meaningful practice.">উপকারী জ্ঞান, সুন্দর আমল।</p><small>© <span id="year"></span> SiratNest</small></footer>
-  <nav class="bottom-nav"><a href="#">⌂<span data-bn="হোম" data-en="Home">হোম</span></a><a href="#library">▤<span data-bn="লাইব্রেরি" data-en="Library">লাইব্রেরি</span></a><a href="#saved">☆<span data-bn="সংরক্ষিত" data-en="Saved">সংরক্ষিত</span></a></nav>
-  <script src="app.js"></script>
-</body>
-</html>
+<header class="hero"><div class="brand">☪ SiratNest</div><p>Your Complete Islamic Companion</p><h1>ইসলামের পথে প্রতিদিন</h1><p>জানুন • শিখুন • আমল করুন</p></header>
+<main>
+<div class="search"><input id="search" type="search" placeholder="হাদিস বা বিষয় খুঁজুন..."></div>
+<nav class="tabs">
+<button data-tab="hadith" class="active">হাদিস</button><button data-tab="sunnah">সুন্নাহ</button><button data-tab="dua">দোয়া</button><button data-tab="dhikr">যিকির</button>
+</nav>
+<section id="hadith" class="panel active"><h2>নির্বাচিত হাদিস</h2><div id="hadithList"></div></section>
+<section id="sunnah" class="panel"><h2>দৈনন্দিন সুন্নাহ</h2>
+<article class="item"><h3>সালামের প্রচার</h3><p>পরিচিত ও অপরিচিত সবাইকে সালাম দেওয়া ইসলামের সুন্দর আদব।</p></article>
+<article class="item"><h3>প্রতিবেশীর অধিকার</h3><p>প্রতিবেশীর সঙ্গে সদ্ব্যবহার করা এবং তাকে কষ্ট না দেওয়া।</p></article></section>
+<section id="dua" class="panel"><h2>কুরআনের দোয়া</h2><article class="item"><div class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><p>হে আমাদের রব! আমাদের দুনিয়াতে কল্যাণ দিন, আখিরাতেও কল্যাণ দিন এবং আগুনের শাস্তি থেকে রক্ষা করুন।</p><small>সূরা আল-বাকারা, ২:২০১</small></article></section>
+<section id="dhikr" class="panel"><h2>তাসবিহ কাউন্টার</h2><article class="item counter"><div id="count">০</div><button id="plus">গণনা +১</button><button id="reset" class="secondary">রিসেট</button></article><p class="muted">নিজের যিকির গণনার জন্য ব্যবহার করুন।</p></section>
+</main><footer>SiratNest • উপকারী ইসলামি জ্ঞান ও আমলের সঙ্গী</footer>
+<script src="app.js"></script>
+</body></html>
