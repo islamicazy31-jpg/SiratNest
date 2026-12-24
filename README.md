@@ -1,8 +1,11 @@
 # SiratNest
-A mobile-friendly Islamic companion PWA starter.
+Updated PWA starter for GitHub Pages.
 
-## Publish with GitHub Pages
-Upload all root files and the `assets` folder to the repository root. Enable GitHub Pages from `main` / `/(root)`.
+## Files
+Upload all root files to the repository root and keep `assets/icon.svg` inside the `assets` folder.
 
-## Notes
-This starter currently contains three selected hadith entries, brief Sunnah notes, one Qur'anic dua, and a simple tasbih counter. It is not a complete 100-hadith collection. Please verify Arabic text, translation, numbering, and references with a trusted scholar or reliable hadith source before wider publication. Hadith numbering can vary by edition.
+## Important content note
+This build contains 3 selected hadith entries and 10 common dhikr phrases. The hadith entries include references for verification. The app is a starter collection, not a claim of a complete 100-hadith database. Please verify religious content with qualified sources before publication.
+
+## GitHub Pages
+Repository Settings → Pages → Deploy from a branch → `main` → `/(root)`.

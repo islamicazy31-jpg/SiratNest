@@ -2,23 +2,23 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d4b3b">
-<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
-<title>SiratNest — Your Complete Islamic Companion</title>
+<meta name="theme-color" content="#0c4938"><meta name="description" content="SiratNest — Your Complete Islamic Companion">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><title>SiratNest</title>
 </head>
 <body>
-<header class="hero"><div class="brand">☪ SiratNest</div><p>Your Complete Islamic Companion</p><h1>ইসলামের পথে প্রতিদিন</h1><p>জানুন • শিখুন • আমল করুন</p></header>
+<header class="top"><div class="brand"><img src="assets/icon.svg" alt=""><div><h1>SiratNest</h1><small>Your Complete Islamic Companion</small></div></div></header>
 <main>
-<div class="search"><input id="search" type="search" placeholder="হাদিস বা বিষয় খুঁজুন..."></div>
-<nav class="tabs">
-<button data-tab="hadith" class="active">হাদিস</button><button data-tab="sunnah">সুন্নাহ</button><button data-tab="dua">দোয়া</button><button data-tab="dhikr">যিকির</button>
+<section class="hero"><p class="eyebrow">আসসালামু আলাইকুম</p><h2>ইসলামি জ্ঞান ও আমলের সঙ্গী</h2><p>হাদিস, সুন্নাহ, দোয়া ও দৈনন্দিন জিকির—এক জায়গায়।</p></section>
+<nav class="tabs" aria-label="বিভাগ">
+<button class="tab active" data-tab="home">হোম</button><button class="tab" data-tab="hadith">হাদিস</button><button class="tab" data-tab="dhikr">জিকির ও তাসবিহ</button><button class="tab" data-tab="dua">দোয়া</button><button class="tab" data-tab="sunnah">সুন্নাহ</button><button class="tab" data-tab="saved">বুকমার্ক</button>
 </nav>
-<section id="hadith" class="panel active"><h2>নির্বাচিত হাদিস</h2><div id="hadithList"></div></section>
-<section id="sunnah" class="panel"><h2>দৈনন্দিন সুন্নাহ</h2>
-<article class="item"><h3>সালামের প্রচার</h3><p>পরিচিত ও অপরিচিত সবাইকে সালাম দেওয়া ইসলামের সুন্দর আদব।</p></article>
-<article class="item"><h3>প্রতিবেশীর অধিকার</h3><p>প্রতিবেশীর সঙ্গে সদ্ব্যবহার করা এবং তাকে কষ্ট না দেওয়া।</p></article></section>
-<section id="dua" class="panel"><h2>কুরআনের দোয়া</h2><article class="item"><div class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><p>হে আমাদের রব! আমাদের দুনিয়াতে কল্যাণ দিন, আখিরাতেও কল্যাণ দিন এবং আগুনের শাস্তি থেকে রক্ষা করুন।</p><small>সূরা আল-বাকারা, ২:২০১</small></article></section>
-<section id="dhikr" class="panel"><h2>তাসবিহ কাউন্টার</h2><article class="item counter"><div id="count">০</div><button id="plus">গণনা +১</button><button id="reset" class="secondary">রিসেট</button></article><p class="muted">নিজের যিকির গণনার জন্য ব্যবহার করুন।</p></section>
-</main><footer>SiratNest • উপকারী ইসলামি জ্ঞান ও আমলের সঙ্গী</footer>
+<section id="home" class="panel active"><div class="section-head"><h2>আজকের আমল</h2><span class="pill">SiratNest</span></div><div class="tiles"><button class="tile" data-go="hadith"><b>📖 হাদিস</b><span>নির্বাচিত হাদিস পড়ুন</span></button><button class="tile" data-go="dhikr"><b>📿 জিকির ও তাসবিহ</b><span>জিকির পড়ুন ও গণনা করুন</span></button><button class="tile" data-go="dua"><b>🤲 দোয়া</b><span>কুরআনের দোয়া</span></button><button class="tile" data-go="sunnah"><b>🌿 সুন্নাহ</b><span>দৈনন্দিন সুন্নাহ</span></button></div><p class="note">নোট: এখানে নির্বাচিত কিছু কনটেন্ট দেওয়া হয়েছে। পূর্ণাঙ্গ সংগ্রহ পরবর্তী সংস্করণে যাচাই করে বাড়ানো হবে।</p></section>
+<section id="hadith" class="panel"><div class="section-head"><h2>নির্বাচিত হাদিস</h2></div><input id="searchHadith" class="search" placeholder="হাদিস খুঁজুন…"><div id="hadithList"></div></section>
+<section id="dhikr" class="panel"><div class="section-head"><h2>জিকির ও ডিজিটাল তাসবিহ</h2></div><div id="dhikrList"></div><div class="counter"><div class="counter-label">নির্বাচিত জিকিরের গণনা</div><div id="count" class="count">০</div><div class="counter-actions"><button id="minus" class="secondary">−১</button><button id="plus" class="primary">গণনা +১</button><button id="reset" class="secondary">রিসেট</button></div><p id="selectedDhikr" class="muted">একটি জিকির নির্বাচন করুন</p></div></section>
+<section id="dua" class="panel"><div class="section-head"><h2>কুরআনের দোয়া</h2></div><article class="card"><h3>দুনিয়া ও আখিরাতের কল্যাণ</h3><p class="arabic" dir="rtl">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p><p><b>বাংলা উচ্চারণ:</b> রব্বানা আতিনা ফিদ্দুনইয়া হাসানাতাঁও ওয়াফিল আখিরাতি হাসানাতাঁও ওয়াকিনা আযাবান নার।</p><p><b>বাংলা অর্থ:</b> হে আমাদের রব! আমাদের দুনিয়াতে কল্যাণ দিন, আখিরাতেও কল্যাণ দিন এবং আমাদের জাহান্নামের শাস্তি থেকে রক্ষা করুন।</p><p class="ref">সূরা আল-বাকারা, ২:২০১</p></article></section>
+<section id="sunnah" class="panel"><div class="section-head"><h2>দৈনন্দিন সুন্নাহ</h2></div><article class="card"><h3>সালাম প্রচার করা</h3><p>সাক্ষাতে “আসসালামু আলাইকুম” বলে সালাম দেওয়া এবং সালামের উত্তর দেওয়া।</p><p class="ref">সহিহ বুখারি ও সহিহ মুসলিমে সালামের গুরুত্ব বর্ণিত হয়েছে।</p></article><article class="card"><h3>ভালো কথা বলা</h3><p>ভালো কথা বলা, নতুবা নীরব থাকা—এটি গুরুত্বপূর্ণ নববী শিক্ষা।</p><p class="ref">সহিহ বুখারি ৬০১৮; সহিহ মুসলিম ৪৭</p></article><article class="card"><h3>প্রতিবেশীর হক আদায়</h3><p>প্রতিবেশীর সঙ্গে সদাচরণ করা এবং তাকে কষ্ট না দেওয়া।</p><p class="ref">সহিহ বুখারি ৬০১৪; সহিহ মুসলিম ৪৭</p></article></section>
+<section id="saved" class="panel"><div class="section-head"><h2>আমার বুকমার্ক</h2></div><div id="savedList"></div></section>
+</main><footer>© SiratNest · ইসলামি কনটেন্ট ব্যবহারের আগে রেফারেন্স যাচাই করুন।</footer>
 <script src="app.js"></script>
 </body></html>
