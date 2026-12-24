@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "SiratNest — Your Complete Islamic Companion",
+  "short_name": "SiratNest",
+  "description": "Islamic knowledge, Hadith, Sunnah, Duas and more.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfcfa",
+  "theme_color": "#0d3b32",
+  "lang": "bn",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
