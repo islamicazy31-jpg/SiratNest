@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>২০টি গুরুত্বপূর্ণ হাদিস | আরবি ও বাংলা অনুবাদ</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f5;
+            --card-bg: #ffffff;
+            --primary: #1b4332;
+            --primary-light: #2d6a4f;
+            --accent: #d4a373;
+            --text-main: #212529;
+            --text-muted: #52606d;
+            --border-color: #e2e8f0;
+            --arabic-bg: #f8faf9;
+            --shadow: 0 4px 12px rgba(27, 67, 50, 0.08);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #0f1714;
+                --card-bg: #18231f;
+                --primary: #52b788;
+                --primary-light: #40916c;
+                --accent: #e0b183;
+                --text-main: #e9ecef;
+                --text-muted: #a8b5b0;
+                --border-color: #263630;
+                --arabic-bg: #121c18;
+                --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            }
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding-bottom: 40px;
+        }
+        header {
+            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 16px 28px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header h1 { font-size: 1.6rem; margin-bottom: 6px; font-weight: 700; }
+        header p { font-size: 0.92rem; opacity: 0.9; }
+        .search-wrap { max-width: 780px; margin: 18px auto 0; padding: 0 16px; }
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            box-shadow: var(--shadow);
+        }
+        .search-input:focus { border-color: var(--primary); }
+        .container {
+            max-width: 780px;
+            margin: 20px auto;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .hadith-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .hadith-number {
+            background-color: var(--primary);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        .hadith-title { font-size: 0.95rem; font-weight: 600; color: var(--primary); }
+        .arabic-box {
+            background-color: var(--arabic-bg);
+            border-right: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            direction: rtl;
+            text-align: right;
+            font-family: 'Amiri', 'Traditional Arabic', 'Noto Naskh Arabic', serif;
+            font-size: 1.55rem;
+            line-height: 2.1;
+            color: var(--text-main);
+        }
+        .section-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+            display: block;
+        }
+        .translation { font-size: 1.02rem; margin-bottom: 14px; color: var(--text-main); text-align: justify; }
+        .meaning-box {
+            background-color: var(--arabic-bg);
+            border-left: 3px solid var(--primary-light);
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 0.93rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            padding-top: 8px;
+            border-top: 1px dashed var(--border-color);
+        }
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .copy-btn:hover { background-color: var(--primary); color: #ffffff; border-color: var(--primary); }
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); display: none; }
+        footer { text-align: center; font-size: 0.82rem; color: var(--text-muted); margin-top: 30px; padding: 0 16px; }
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.3rem; }
+            .arabic-box { font-size: 1.35rem; line-height: 1.95; }
+            .hadith-card { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>২০টি গুরুত্বপূর্ণ হাদিস</h1>
+        <p>আরবি মূল পাঠ, বাংলা অনুবাদ ও সংক্ষিপ্ত ব্যাখ্যা</p>
+    </header>
+    <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="হাদিস খুঁজুন (যেমন: নিয়ত, নামাজ, মা-বাবা, দান, হাসি)...">
+    </div>
+    <main class="container" id="hadithList">
+        <article class="hadith-card" data-keywords="নিয়ত আমল উদ্দেশ্য বুখারি">
+            <div class="card-header"><span class="hadith-number">হাদিস ০১</span><span class="hadith-title">কাজের প্রতিদান নিয়তের ওপর নির্ভরশীল</span></div>
+            <div class="arabic-box">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">নিশ্চয়ই সকল কাজ নিয়তের ওপর নির্ভরশীল এবং প্রত্যেক ব্যক্তি তাই পাবে যা সে নিয়ত করবে।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>মানুষ যেকোনো কাজ করুক না কেন, তার সওয়াব বা প্রতিদান নির্ভর করে তার মনের উদ্দেশ্যের ওপর। সৎ উদ্দেশ্য নিয়ে কাজ করলে সাধারণ কাজও ইবাদতে পরিণত হয়।</div>
+            <div class="card-footer"><span>সূত্র: সহীহ বুখারী ও মুসলিম</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="হাসি সদকা দান মুচকি">
+            <div class="card-header"><span class="hadith-number">হাদিস ০২</span><span class="hadith-title">মুচকি হাসিও একটি সদকা</span></div>
+            <div class="arabic-box">تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">তোমার ভাইয়ের দিকে তাকিয়ে মুচকি হাসাও তোমার জন্য একটি সদকা (দান)।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>ইসলামে দান করতে হলে কেবল টাকাপয়সার প্রয়োজন নেই। মানুষের সাথে সুন্দর ব্যবহার করা এবং হাসিমুখে কথা বলাও একটি বড় সওয়াবের কাজ।</div>
+            <div class="card-footer"><span>সূত্র: জামে তিরমিযী</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="পবিত্রতা ঈমান পরিষ্কার পরিচ্ছন্নতা">
+            <div class="card-header"><span class="hadith-number">হাদিস ০৩</span><span class="hadith-title">পবিত্রতা ঈমানের অঙ্গ</span></div>
+            <div class="arabic-box">الطُّهُورُ شَطْرُ الْإِيمَانِ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">পবিত্রতা (পরিষ্কার-পরিচ্ছন্নতা) ঈমানের অর্ধাংশ।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>শারীরিক, পোশাক-পরিচ্ছদ এবং মনের পবিত্রতা ইসলামের অন্যতম ভিত্তি। একজন মুমিন সর্বদা পরিচ্ছন্ন ও পবিত্র জীবনযাপন করে।</div>
+            <div class="card-footer"><span>সূত্র: সহীহ মুসলিম</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="কুরআন উত্তম শিক্ষা শেখা শেখানো">
+            <div class="card-header"><span class="hadith-number">হাদিস ০৪</span><span class="hadith-title">কুরআন শিক্ষা ও শেখানো সর্বোত্তম কাজ</span></div>
+            <div class="arabic-box">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যে নিজে কুরআন শেখে এবং অন্যকে তা শেখায়।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>পবিত্র কুরআন নিজে শুদ্ধভাবে পড়া, বোঝা এবং অন্যদেরও তা শেখানোর মর্যাদা আল্লাহর কাছে সবচেয়ে বেশি।</div>
+            <div class="card-footer"><span>সূত্র: সহীহ বুখারী</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="মা জান্নাত পায়ের নিচে মাতা">
+            <div class="card-header"><span class="hadith-number">হাদিস ০৫</span><span class="hadith-title">মায়ের পায়ের নিচে জান্নাত</span></div>
+            <div class="arabic-box">الْجَنَّةُ تَحْتَ أَقْدَامِ الْأُمَّهَاتِ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">মায়ের পায়ের নিচে জান্নাত অবস্থিত।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>মায়ের সেবা, সম্মান ও আনুগত্যের মাধ্যমে জান্নাত অর্জন করা সম্ভব। মা-বাবাকে কষ্ট দিলে দুনিয়া ও আখিরাতে সফলতা পাওয়া যায় না।</div>
+            <div class="card-footer"><span>সূত্র: সুনানে নাসাঈ (মর্মার্থ)</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="নামাজ সালাত জান্নাতের চাবি">
+            <div class="card-header"><span class="hadith-number">হাদিস ০৬</span><span class="hadith-title">নামাজ জান্নাতের চাবি</span></div>
+            <div class="arabic-box">مِفْتَاحُ الْجَنَّةِ الصَّلَاةُ، وَمِفْتَاحُ الصَّلَاةِ الطُّهُورُ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">জান্নাতের চাবি হলো নামাজ, আর নামাজের চাবি হলো পবিত্রতা (ওজু)।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>জান্নাতে প্রবেশের প্রধান মাধ্যম হলো নিয়মিত ও সঠিকভাবে নামাজ আদায় করা, আর নামাজ শুদ্ধ হওয়ার পূর্বশর্ত হলো সুন্দরভাবে ওজু করে পবিত্র হওয়া।</div>
+            <div class="card-footer"><span>সূত্র: মুসনাদে আহমাদ</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="ভালোবাসা মুসলিম ঈমান ভাই">
+            <div class="card-header"><span class="hadith-number">হাদিস ০৭</span><span class="hadith-title">অন্যের জন্য কল্যাণ কামনা</span></div>
+            <div class="arabic-box">لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">তোমাদের কেউ ততক্ষণ পর্যন্ত পূর্ণাঙ্গ মুমিন হতে পারবে না, যতক্ষণ না সে তার ভাইয়ের জন্য তাই পছন্দ করে যা সে নিজের জন্য পছন্দ করে।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>নিজের মতো অন্যদেরও সুখ, শান্তি ও কল্যাণ কামনা করা প্রকৃত ঈমানের লক্ষণ। হিংসা ও স্বার্থপরতা ত্যাগ করে ভ্রাতৃত্ববোধ বজায় রাখতে হবে।</div>
+            <div class="card-footer"><span>সূত্র: সহীহ বুখারী ও মুসলিম</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="রাগ ক্রোধ শক্তিশালী">
+            <div class="card-header"><span class="hadith-number">হাদিস ০৮</span><span class="hadith-title">রাগ নিয়ন্ত্রণ করা প্রকৃত শক্তি</span></div>
+            <div class="arabic-box">لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">কুস্তিগীর বা অন্যকে ধরাশায়ীকারী প্রকৃত শক্তিশালী নয়; বরং প্রকৃত শক্তিশালী সেই ব্যক্তি যে রাগের সময় নিজেকে নিয়ন্ত্রণ করতে পারে।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>শারীরিক শক্তির চেয়ে মানসিক সংযম ও ধৈর্য অনেক বড়। রাগের মুহূর্তে চুপ থাকা এবং নিজেকে শান্ত রাখা একজন উত্তম মানুষের গুণ।</div>
+            <div class="card-footer"><span>সূত্র: সহীহ বুখারী ও মুসলিম</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="উপকার কল্যাণ মানুষ সেবা">
+            <div class="card-header"><span class="hadith-number">হাদিস ০৯</span><span class="hadith-title">মানুষের উপকারী ব্যক্তিই সর্বোত্তম</span></div>
+            <div class="arabic-box">خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">সর্বোত্তম মানুষ সেই ব্যক্তি, যে মানুষের জন্য সবচেয়ে বেশি উপকারী।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>সমাজ ও মানুষের সেবা করা, বিপদে সাহায্য করা এবং কারো কষ্ট দূর করা ইসলামের দৃষ্টিতে একজন মানুষকে শ্রেষ্ঠত্বের আসনে বসায়।</div>
+            <div class="card-footer"><span>সূত্র: সুনানে তাবারানী</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="জ্ঞান শিক্ষা অর্জন ফরজ">
+            <div class="card-header"><span class="hadith-number">হাদিস ১০</span><span class="hadith-title">জ্ঞান অর্জন করা ফরজ</span></div>
+            <div class="arabic-box">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">প্রত্যেক মুসলিমের ওপর জ্ঞান অর্জন করা ফরজ (আবশ্যক)।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>ধর্মীয় এবং কল্যাণকর পার্থিব জ্ঞান অর্জন করা নারী-পুরুষ সকল মুসলিমের জন্য অত্যন্ত জরুরি। অজ্ঞতা দূর করতে আজীবন জ্ঞানান্বেষণ করা উচিত।</div>
+            <div class="card-footer"><span>সূত্র: সুনানে ইবনে মাজাহ</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="জবান মুখ কথা সত্য চুপ থাকা">
+            <div class="card-header"><span class="hadith-number">হাদিস ১১</span><span class="hadith-title">ভালো কথা বলা অথবা চুপ থাকা</span></div>
+            <div class="arabic-box">مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">যে ব্যক্তি আল্লাহ এবং পরকালের প্রতি ঈমান রাখে, সে যেন ভালো কথা বলে অথবা চুপ থাকে।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>অপ্রয়োজনীয়, কটু ও গীবতমূলক কথা থেকে বিরত থাকতে হবে। কথা বললে তা যেন মানুষের জন্য কল্যাণকর ও সুন্দর হয়।</div>
+            <div class="card-footer"><span>সূত্র: সহীহ বুখারী ও মুসলিম</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="প্রকৃত মুসলিম জিহ্বা হাত নিরাপদ">
+            <div class="card-header"><span class="hadith-number">হাদিস ১২</span><span class="hadith-title">প্রকৃত মুসলিমের পরিচয়</span></div>
+            <div class="arabic-box">الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">প্রকৃত মুসলিম সেই ব্যক্তি, যার জিহ্বা ও হাত থেকে অন্য মুসলিমরা নিরাপদ থাকে।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>কথা দিয়ে কাউকে আঘাত না করা এবং হাত বা ক্ষমতা দিয়ে কারো ক্ষতি না করা একজন প্রকৃত মুসলমানের প্রধান বৈশিষ্ট্য।</div>
+            <div class="card-footer"><span>সূত্র: সহীহ বুখারী</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="দয়া অনুগ্রহ রহমত">
+            <div class="card-header"><span class="hadith-number">হাদিস ১৩</span><span class="hadith-title">দয়া না করলে দয়া পাওয়া যায় না</span></div>
+            <div class="arabic-box">مَنْ لَا يَرْحَمُ لَا يُرْحَمُ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">যে ব্যক্তি অন্যের প্রতি দয়া করে না, তার প্রতিও দয়া করা হয় না।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>মানুষসহ আল্লাহর সকল সৃষ্টির প্রতি সহমর্মিতা ও দয়া প্রদর্শন করলে আল্লাহও সেই বান্দার প্রতি রহমত বর্ষণ করেন।</div>
+            <div class="card-footer"><span>সূত্র: সহীহ বুখারী ও মুসলিম</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="সত্য মিথ্যা সত্যবাদী জান্নাত">
+            <div class="card-header"><span class="hadith-number">হাদিস ১৪</span><span class="hadith-title">সত্যবাদিতা জান্নাতের পথ দেখায়</span></div>
+            <div class="arabic-box">إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">নিশ্চয়ই সত্যবাদিতা পুণ্যের পথ দেখায়, আর পুণ্য জান্নাতের পথ দেখায়।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>সব পরিস্থিতিতে সত্য বলা উচিত। সত্য বলার অভ্যাস মানুষকে সৎকাজে উদ্বুদ্ধ করে এবং চূড়ান্তভাবে জান্নাতে পৌঁছে দেয়।</div>
+            <div class="card-footer"><span>সূত্র: সহীহ বুখারী ও মুসলিম</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="দান সদকা সম্পদ কমে না">
+            <div class="card-header"><span class="hadith-number">হাদিস ১৫</span><span class="hadith-title">দান করলে সম্পদ কমে না</span></div>
+            <div class="arabic-box">مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">সদকা (দান) করলে কখনো সম্পদ কমে যায় না।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>আল্লাহর রাস্তায় দান করলে বাহ্যিকভাবে টাকা কম মনে হলেও আল্লাহ তাতে বরকত দান করেন এবং এর বিনিময়ে আরও উত্তম প্রতিদান দেন।</div>
+            <div class="card-footer"><span>সূত্র: সহীহ মুসলিম</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="ধ্বংস ক্ষমা দোয়া সহজ করা">
+            <div class="card-header"><span class="hadith-number">হাদিস ১৬</span><span class="hadith-title">মানুষের জন্য সহজ করা ও সুসংবাদ দেওয়া</span></div>
+            <div class="arabic-box">يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">তোমরা সহজ করো, কঠিন করো না; এবং সুসংবাদ দাও, মানুষকে বিতাড়িত করো না।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>ধর্মের প্রচার ও দৈনন্দিন জীবনে মানুষের জন্য বিষয়গুলো সহজ ও সহনীয় রাখা উচিত। কঠোরতা না দেখিয়ে কোমলতা ও আশার বাণী শোনানো নবীর আদর্শ।</div>
+            <div class="card-footer"><span>সূত্র: সহীহ বুখারী ও মুসলিম</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="আল্লাহর কাছে দোয়া প্রার্থনা ইবাদত">
+            <div class="card-header"><span class="hadith-number">হাদিস ১৭</span><span class="hadith-title">দোয়াই হলো ইবাদত</span></div>
+            <div class="arabic-box">الدُّعَاءُ هُوَ الْعِبَادَةُ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">দোয়া (আল্লাহর কাছে প্রার্থনা) হলো ইবাদত।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>সকল চাওয়া-পাওয়া ও সমস্যার সমাধানের জন্য একমাত্র আল্লাহর কাছে বিনয়ের সাথে দোয়া করা অত্যন্ত পছন্দনীয় ইবাদত।</div>
+            <div class="card-footer"><span>সূত্র: সুনানে আবু দাউদ ও তিরমিযী</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="পরিবার স্ত্রী আচরণ উত্তম চরিত্র">
+            <div class="card-header"><span class="hadith-number">হাদিস ১৮</span><span class="hadith-title">পরিবারের সাথে উত্তম আচরণ</span></div>
+            <div class="arabic-box">خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ، وَأَنَا خَيْرُكُمْ لِأَهْلِي</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যে তার পরিবারের কাছে উত্তম; আর আমি তোমাদের মধ্যে আমার পরিবারের কাছে সর্বোত্তম।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>বাইরে ভালো ব্যবহার করলেও যদি কেউ পরিবারের সদস্যদের সাথে দুর্ব্যবহার করে, তবে তার চরিত্র পূর্ণাঙ্গ নয়। পরিবারের প্রতি ভালোবাসা ও সম্মান প্রদর্শন করা জরুরি।</div>
+            <div class="card-footer"><span>সূত্র: জামে তিরমিযী</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="প্রতিবেশী হক অধিকার কষ্ট">
+            <div class="card-header"><span class="hadith-number">হাদিস ১৯</span><span class="hadith-title">প্রতিবেশীকে কষ্ট না দেওয়া</span></div>
+            <div class="arabic-box">مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلَا يُؤْذِ جَارَهُ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">যে ব্যক্তি আল্লাহ এবং পরকালের প্রতি ঈমান রাখে, সে যেন তার প্রতিবেশীকে কষ্ট না দেয়।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>ইসলামে প্রতিবেশীর অধিকার অনেক বড়। প্রতিবেশীর খোঁজখবর নেওয়া এবং তাদের কোনোভাবেই বিরক্ত বা কষ্ট না দেওয়া ঈমানের দাবি।</div>
+            <div class="card-footer"><span>সূত্র: সহীহ বুখারী</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+        <article class="hadith-card" data-keywords="কৃতজ্ঞতা শুকরিয়া মানুষ আল্লাহ">
+            <div class="card-header"><span class="hadith-number">হাদিস ২০</span><span class="hadith-title">মানুষের প্রতি কৃতজ্ঞতা প্রকাশ</span></div>
+            <div class="arabic-box">لَا يَشْكُرُ اللَّهَ مَنْ لَا يَشْكُرُ النَّاسَ</div>
+            <span class="section-label">বাংলা অনুবাদ</span>
+            <p class="translation">যে ব্যক্তি মানুষের প্রতি কৃতজ্ঞতা প্রকাশ করে না, সে আল্লাহর প্রতিও কৃতজ্ঞ হয় না।</p>
+            <div class="meaning-box"><span class="section-label">বাংলা অর্থ ও শিক্ষা</span>কেউ আমাদের কোনো উপকার করলে তাকে ধন্যবাদ জানানো এবং তার জন্য দোয়া করা উচিত। কৃতজ্ঞতা প্রকাশ মানুষকে বিনয়ী ও প্রিয় করে তোলে।</div>
+            <div class="card-footer"><span>সূত্র: সুনানে আবু দাউদ ও তিরমিযী</span><button class="copy-btn" onclick="copyHadith(this)">কপি করুন</button></div>
+        </article>
+    </main>
+    <div class="empty-state" id="emptyState">দুঃখিত, এই নামে কোনো হাদিস পাওয়া যায়নি। অন্য কোনো শব্দ দিয়ে খুঁজুন।</div>
+    <footer><p>সকল হাদিসের মূল পাঠ ও মর্মার্থ নির্ভরযোগ্য হাদিস গ্রন্থ থেকে সংকলিত।</p></footer>
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.hadith-card');
+        const emptyState = document.getElementById('emptyState');
+        searchInput.addEventListener('input', function () {
+            const query = this.value.trim().toLowerCase();
+            let visibleCount = 0;
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+                if (text.includes(query) || keywords.includes(query)) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        });
+        function copyHadith(button) {
+            const card = button.closest('.hadith-card');
+            const title = card.querySelector('.hadith-title').innerText;
+            const arabic = card.querySelector('.arabic-box').innerText;
+            const translation = card.querySelector('.translation').innerText;
+            const source = card.querySelector('.card-footer span').innerText;
+            const fullText = `${title}\n\n${arabic}\n\nঅনুবাদ: ${translation}\n(${source})`;
+            navigator.clipboard.writeText(fullText).then(() => {
+                const originalText = button.innerText;
+                button.innerText = 'কপি হয়েছে!';
+                setTimeout(() => { button.innerText = originalText; }, 1800);
+            }).catch(() => {
+                alert('কপি করতে সমস্যা হয়েছে, দয়া করে ম্যানুয়ালি কপি করুন।');
+            });
+        }
+    </script>
+</body>
+</html>
